@@ -111,7 +111,7 @@ int main(){
     kamar04->next = NULL;
     // menyambungkan kamar03 ke kamar04
     kamar03->next = kamar04;
-    
+
 
 //tambakan display dibawah ini
 
