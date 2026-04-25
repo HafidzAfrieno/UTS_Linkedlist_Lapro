@@ -125,5 +125,7 @@ int main(){
         head = head->next;
     }
 
+
+    cout<<"nama saya hafidz akmal afrieno"<<endl;
     return 0;
 };
