@@ -112,7 +112,9 @@ int main(){
     // menyambungkan kamar03 ke kamar04
     kamar03->next = kamar04;
 
-    
+
+
+    Node* head = NULL;
 
     return 0;
 };
