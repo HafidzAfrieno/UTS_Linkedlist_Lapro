@@ -112,7 +112,6 @@ int main(){
     // menyambungkan kamar03 ke kamar04
     kamar03->next = kamar04;
 
-
     while(head != NULL){
         cout<<"Nomor Kamar :"<<head->kamar.nomorKamar<<endl;
         cout<<"lantai Kamar:"<<head->kamar.lantaiKamar<<endl;
