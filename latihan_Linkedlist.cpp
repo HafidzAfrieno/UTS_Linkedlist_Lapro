@@ -111,5 +111,19 @@ int main(){
     kamar04->next = NULL;
     // menyambungkan kamar03 ke kamar04
     kamar03->next = kamar04;
+
+    while(head != NULL){
+        cout<<"Nomor Kamar :"<<head->kamar.nomorKamar<<endl;
+        cout<<"lantai Kamar:"<<head->kamar.lantaiKamar<<endl;
+        cout<<"kapasatas tamu:"<<head->kamar.kapasitasTamu<<endl;
+        cout<<"tipe kamar :"<<head->kamar.tipeKamar<<endl;
+        cout<<"harga permalam:"<<head->kamar.hargaPermalam<<endl;
+        if(head->kamar.statusKamar == true){
+            cout<<"Nomor Kamar : Penuh"<<endl;
+        }else{ cout<<"Nomor Kamar : Kosong"<<endl;}
+        cout<<"============================================================="<<endl;
+        head = head->next;
+    }
+
     return 0;
 };
