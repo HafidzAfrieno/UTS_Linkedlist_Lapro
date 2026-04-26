@@ -1,131 +1,69 @@
 #include <iostream>
 using namespace std;
 
-struct kamarHotel{
-    int nomorKamar,lantaiKamar,kapasitasTamu;
-    string tipeKamar;
-    double hargaPermalam;
-    char statusKamar;
+struct kotakKardus
+{
+    string nama, warna;
+    int panjang, lebar;
 };
 
 struct Node
 {
-    kamarHotel kamar;
-    Node* next;
+    kotakKardus kardus;
+    Node *next;
 };
 
-
-//fungsi membuat Node
-Node* createdNode(kamarHotel kamar){
-    Node* nodeKamar = new Node;
-    nodeKamar->kamar.nomorKamar = kamar.nomorKamar;
-    nodeKamar->kamar.lantaiKamar = kamar.lantaiKamar;
-    nodeKamar->kamar.kapasitasTamu = kamar.kapasitasTamu;
-    nodeKamar->kamar.kapasitasTamu = kamar.kapasitasTamu;
-    nodeKamar->kamar.tipeKamar = kamar.tipeKamar;
-    nodeKamar->kamar.hargaPermalam = kamar.hargaPermalam;
-    nodeKamar->kamar.statusKamar = kamar.statusKamar;
+Node *buatNode(string nama, string warna, int panjang, int lebar)
+{
+    Node *nodeBaru = new Node;
+    nodeBaru->kardus.nama = nama;
+    nodeBaru->kardus.panjang = panjang;
+    nodeBaru->kardus.lebar = lebar;
+    nodeBaru->kardus.warna = warna;
+    nodeBaru->next = NULL;
+    return nodeBaru;
 }
 
-//fungsi menambah di belakang
-void insertDepan(Node* &head,kamarHotel kamar){
-    Node* nodeKamar = createdNode(kamar);
-    if(head== NULL){
-        head = nodeKamar;
-        return;
+void tambahNode(Node *&head, string nama, string warna, int panjang, int lebar)
+{
+    Node *nodeBaru = buatNode(nama, warna, panjang, lebar);
+
+    if (head == NULL)
+    {
+        head = nodeBaru;
     }
-    while(head->next != NULL){
-        head = head->next;
+    else
+    {
+        Node *temp = head;
+        while (temp->next != NULL)
+        {
+            temp = temp->next;
+        }
+        temp->next = nodeBaru;
     }
-    
-    head->next = nodeKamar;
 }
 
-void display(Node* head){
-    Node* temp = head;
-    while (temp != NULL){
-         cout<<"Nomor Kamar :"<<temp->kamar.nomorKamar<<endl;
-        cout<<"lantai Kamar:"<<temp->kamar.lantaiKamar<<endl;
-        cout<<"kapasatas tamu:"<<temp->kamar.kapasitasTamu<<endl;
-        cout<<"tipe kamar :"<<temp->kamar.tipeKamar<<endl;
-        cout<<"harga permalam:"<<temp->kamar.hargaPermalam<<endl;
-        if(temp->kamar.statusKamar == true){
-            cout<<"Nomor Kamar : Penuh"<<endl;
-        }else{ cout<<"Nomor Kamar : Kosong"<<endl;}
-        cout<<"============================================================="<<endl;
+void tampilkan(Node *head)
+{
+    Node *temp = head;
+    while (temp != NULL)
+    {
+        cout << temp->kardus.nama << " -> ";
         temp = temp->next;
     }
-     cout << "NULL" << endl;
+    cout << "NULL" << endl;
 }
 
-int main(){
+int main()
+{
 
-    //menyiapkan head
-    Node* head;
-    head = NULL;
+    Node *head = NULL;
 
-    //membuat node kamar01
-    Node* kamar01 = new Node;
-    kamar01->kamar.nomorKamar = 12;
-    kamar01->kamar.lantaiKamar =1;
-    kamar01->kamar.kapasitasTamu= 4;
-    kamar01->kamar.tipeKamar="vvip";
-    kamar01->kamar.hargaPermalam=1200000;
-    kamar01->kamar.statusKamar = false;
-    kamar01->next = NULL;
-    // merubah head menjadi node kamar01
-    head = kamar01;
+    tambahNode(head, "Dus Sepatu", "putih", 17, 35);
+    tambahNode(head, "Dus Laptop", "coklat", 30, 10);
+    tambahNode(head, "Dus Buku", "hitam", 20, 15);
+    // karena ini node pertama
+    tampilkan(head);
 
-    //membuat node kamar02
-    Node* kamar02 = new Node;
-    kamar02->kamar.nomorKamar = 5;
-    kamar02->kamar.lantaiKamar =4;
-    kamar02->kamar.kapasitasTamu= 3;
-    kamar02->kamar.tipeKamar="luxury";
-    kamar02->kamar.hargaPermalam=1300000;
-    kamar02->kamar.statusKamar = true;
-    kamar02->next = NULL;
-    // menyambungkan kamar01 ke kamar02
-    kamar01->next = kamar02;
-
-    //membuat node kamar03
-    Node* kamar03 = new Node;
-    kamar03->kamar.nomorKamar = 10;
-    kamar03->kamar.lantaiKamar =5;
-    kamar03->kamar.kapasitasTamu= 3;
-    kamar03->kamar.tipeKamar="premium";
-    kamar03->kamar.hargaPermalam=1250000;
-    kamar03->kamar.statusKamar = true;
-    kamar03->next = NULL;
-    // menyambungkan kamar02 ke kamar03
-    kamar02->next = kamar03;
-
-    //membuat node kamar04
-    Node* kamar04 = new Node;
-    kamar04->kamar.nomorKamar = 2;
-    kamar04->kamar.lantaiKamar =7;
-    kamar04->kamar.kapasitasTamu= 5;
-    kamar04->kamar.tipeKamar="premium";
-    kamar04->kamar.hargaPermalam=1300000;
-    kamar04->kamar.statusKamar = true;
-    kamar04->next = NULL;
-    // menyambungkan kamar03 ke kamar04
-    kamar03->next = kamar04;
-
-    while(head != NULL){
-        cout<<"Nomor Kamar :"<<head->kamar.nomorKamar<<endl;
-        cout<<"lantai Kamar:"<<head->kamar.lantaiKamar<<endl;
-        cout<<"kapasatas tamu:"<<head->kamar.kapasitasTamu<<endl;
-        cout<<"tipe kamar :"<<head->kamar.tipeKamar<<endl;
-        cout<<"harga permalam:"<<head->kamar.hargaPermalam<<endl;
-        if(head->kamar.statusKamar == true){
-            cout<<"Nomor Kamar : Penuh"<<endl;
-        }else{ cout<<"Nomor Kamar : Kosong"<<endl;}
-        cout<<"============================================================="<<endl;
-        head = head->next;
-    }
-
-
-    cout<<"nama saya hafidz akmal afrieno"<<endl;
     return 0;
-};
+}
