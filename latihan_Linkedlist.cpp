@@ -58,7 +58,7 @@ void tambahDepan(Node *&head, string nama, string warna, int panjang, int lebar)
     }
 }
 
-void tambahTengah(Node *&head, string cariNama,string nama, string warna, int panjang, int lebar)
+void tambahTengah(Node *&head, string cariNama, string nama, string warna, int panjang, int lebar)
 {
     Node *nodeBaru = buatNode(nama, warna, panjang, lebar);
 
@@ -86,6 +86,79 @@ void tambahTengah(Node *&head, string cariNama,string nama, string warna, int pa
     }
 }
 
+void hapusDepan(Node *&head)
+{
+    if (head == NULL)
+    {
+        cout << "List kosong!\n";
+        return;
+    }
+
+    Node *hapus = head;
+    head = head->next;
+    delete hapus;
+}
+
+void hapusBelakang(Node *&head)
+{
+    if (head == NULL)
+    {
+        cout << "List kosong!\n";
+        return;
+    }
+
+    // jika cuma 1 node
+    if (head->next == NULL)
+    {
+        delete head;
+        head = NULL;
+        return;
+    }
+
+    Node *temp = head;
+    while (temp->next->next != NULL)
+    {
+        temp = temp->next;
+    }
+
+    delete temp->next;
+    temp->next = NULL;
+}
+
+void hapusTengah(Node *&head, string cariNama)
+{
+    if (head == NULL)
+    {
+        cout << "List kosong!\n";
+        return;
+    }
+
+    // jika node yang dihapus adalah head
+    if (head->kardus.nama == cariNama)
+    {
+        hapusDepan(head);
+        return;
+    }
+
+    Node *temp = head;
+
+    while (temp->next != NULL && temp->next->kardus.nama != cariNama)
+    {
+        temp = temp->next;
+    }
+
+    if (temp->next == NULL)
+    {
+        cout << "Data tidak ditemukan!\n";
+    }
+    else
+    {
+        Node *hapus = temp->next;
+        temp->next = hapus->next;
+        delete hapus;
+    }
+}
+
 void tampilkan(Node *head)
 {
     Node *temp = head;
@@ -102,7 +175,7 @@ int main()
 
     Node *head = NULL;
 
-    //tambah belakang (default)
+    // tambah belakang (default)
     tambahNode(head, "Dus Sepatu", "putih", 17, 35);
     tambahNode(head, "Dus Laptop", "coklat", 30, 10);
     tambahNode(head, "Dus Buku", "hitam", 20, 15);
@@ -114,6 +187,17 @@ int main()
 
     // tambah tengah (setelah "A")
     tambahTengah(head, "Dus Buku", "Dus KFC", "Kuning", 7, 3);
+
+    // hapus depan
+    hapusDepan(head);
+
+    // hapus tengah (hapus "B")
+    hapusTengah(head, "Dus Es teh");
+
+    // hapus belakang
+    hapusBelakang(head);
+    
+    //tampil
     tampilkan(head);
 
     return 0;
